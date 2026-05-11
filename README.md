@@ -11,10 +11,9 @@ Use this project only in a controlled lab environment and on devices you own.
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
-More-Dark
-Cybersecurity Research & Awareness
+T-D Organistaion (Team Dark)
 
 ## 🎯 Project Overview
 
