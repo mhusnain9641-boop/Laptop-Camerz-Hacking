@@ -11,6 +11,11 @@ Use this project only in a controlled lab environment and on devices you own.
 
 ---
 
+## 👨‍💻 Author
+
+More-Dark
+Cybersecurity Research & Awareness
+
 ## 🎯 Project Overview
 
 This project demonstrates how a Python script can:
@@ -106,7 +111,4 @@ Any illegal activity performed using similar techniques is solely the responsibi
 
 ---
 
-## 👨‍💻 Author
 
-More-Dark
-Cybersecurity Research & Awareness
