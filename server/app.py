@@ -1,4 +1,4 @@
-"""Consent-based private-network webcam receiver for a controlled security lab.
+"""Consent-based private-network webcam receiver.
 
 The receiver accepts frames only from an explicitly launched client that has
 been configured with the current session token and pinned TLS certificate.
@@ -130,7 +130,7 @@ def ensure_certificate() -> str:
     if needs_certificate:
         private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         subject = issuer = x509.Name([
-            x509.NameAttribute(NameOID.COMMON_NAME, "Remote Webcam Security Lab"),
+            x509.NameAttribute(NameOID.COMMON_NAME, "Remote Webcam Access"),
             x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Authorized Test Lab"),
         ])
         now = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -403,7 +403,7 @@ def restart_receiver():
 
 DASHBOARD_HTML = r'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Remote Webcam Security Lab</title>
+<title>Remote Webcam Access</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,Segoe UI,Arial,sans-serif;background:#0b1020;color:#e8edf8}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#1b2a49 0,transparent 36%),#0b1020}
@@ -411,7 +411,7 @@ main{max-width:1050px;margin:0 auto;padding:32px 20px}.top{display:flex;justify-
 h1{font-size:clamp(24px,4vw,36px);margin:0}.sub{color:#9ba9c4;margin-top:8px}.panel{background:#121a2d;border:1px solid #293650;border-radius:18px;padding:22px;margin-top:24px;box-shadow:0 16px 50px #0004}
 input{background:#0b1222;border:1px solid #394865;color:#fff;padding:13px;border-radius:10px;width:100%;font-size:15px;margin:10px 0 14px}button{border:0;border-radius:10px;padding:12px 18px;background:#77a8ff;color:#071120;font-weight:700;cursor:pointer}button.secondary{background:#293750;color:#eaf1ff}button.danger{background:#ff7575;color:#220909}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.status{color:#a8b5ce;font-size:14px}.pill{display:inline-block;padding:6px 10px;border-radius:99px;background:#23334d;color:#b9d3ff;font-size:12px}.viewer{width:100%;max-height:66vh;object-fit:contain;background:#070b13;border-radius:12px;min-height:260px}.hidden{display:none}.notice{color:#adbad1;font-size:13px;line-height:1.6}.error{color:#ff9999}.success{color:#8fe0b0}
 </style></head><body><main>
-<div class="top"><div><h1>Remote Webcam Security Lab</h1><div class="sub">Authorized, visible camera-sharing test dashboard</div></div><span class="pill">TLS protected · In-memory frames</span></div>
+<div class="top"><div><h1>Remote Webcam Access</h1><div class="sub">Authorized, visible camera-sharing test dashboard</div></div><span class="pill">TLS protected · In-memory frames</span></div>
 <section class="panel" id="loginPanel"><h2>Dashboard sign-in</h2><p class="notice">Enter the current session code printed by the receiver terminal. A new code is printed whenever the receiver session is stopped.</p><form id="loginForm"><input id="token" type="password" autocomplete="off" placeholder="Session code" required><button type="submit">Connect to receiver</button></form><p id="loginMessage" class="status"></p></section>
 <section class="panel hidden" id="viewerPanel"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0 0 8px">Camera preview</h2><div id="status" class="status">Waiting for the terminal client…</div><p id="sessionCodeDisplay" class="notice">Session code is available after sign-in.</p></div><span id="receiverPill" class="pill">Receiver ready</span></div>
 <div style="margin-top:18px"><img id="preview" class="viewer" alt="Waiting for the approved client to share a frame"></div>
@@ -430,7 +430,7 @@ document.getElementById('stopBtn').onclick=()=>action('/api/stop');document.getE
 def main() -> None:
     if not 1 <= PORT <= 65535:
         raise SystemExit("RWS_PORT must be between 1 and 65535.")
-    print("\n=== Remote Webcam Security Lab — Receiver ===")
+    print("\n=== Remote Webcam Access — Receiver ===")
     print("The camera operator must manually launch the foreground terminal client on an authorized device.")
     print(f"Network mode:  {NETWORK_MODE}")
     if NETWORK_MODE == "cloudflare":
